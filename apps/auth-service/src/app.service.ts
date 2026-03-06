@@ -1,11 +1,19 @@
 import { Injectable, Logger } from '@nestjs/common';
+import {
+  AuthHealthResponse,
+  ok,
+  RpcResult,
+  UserRegisteredEvent,
+  ValidateTokenRequest,
+  ValidateTokenResponse,
+} from '@ms/contracts';
 
 @Injectable()
 export class AppService {
   // constructor(private readonly logger: Logger) {} // will be added when there's proper logger with provider
   private readonly logger = new Logger(AppService.name);
 
-  ping() {
+  ping(): AuthHealthResponse {
     return {
       service: 'auth-service',
       status: 'ok',
@@ -14,14 +22,17 @@ export class AppService {
     };
   }
 
-  validateToken(payload: { token: string }) {
-    return {
+  validateToken(
+    payload: ValidateTokenRequest,
+  ): RpcResult<ValidateTokenResponse> {
+    return ok({
       valid: payload.token.length > 0,
       userId: payload.token.length > 0 ? 'demo-user-id' : null,
-    };
+      scopes: ['user:read'],
+    });
   }
 
-  onUserRegistered(payload: { userId: string; email: string }) {
+  onUserRegistered(payload: UserRegisteredEvent) {
     this.logger.log(
       `User registered event receieved: ${payload.userId} (${payload.email})`,
     );
