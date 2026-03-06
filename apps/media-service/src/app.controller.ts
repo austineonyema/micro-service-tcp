@@ -24,8 +24,8 @@ export class AppController {
     return this.appService.getAsset(payload);
   }
 
-  @EventPattern(PATTERNS.media.assetuploaded)
-  handlerAssetUploaded(@Payload() payload: AssetUploadedEvent) {
+  @EventPattern(PATTERNS.media.assetUploaded)
+  handleAssetUploaded(@Payload() payload: AssetUploadedEvent) {
     this.appService.onAssetUploaded(payload);
   }
 }

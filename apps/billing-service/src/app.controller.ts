@@ -25,7 +25,7 @@ export class AppController {
   }
 
   @EventPattern(PATTERNS.billing.paymentReceived)
-  handlerInvoiceReceived(@Payload() payload: PaymentReceivedEvent) {
+  handleInvoiceReceived(@Payload() payload: PaymentReceivedEvent) {
     this.appService.onPaymentReceived(payload);
   }
 }

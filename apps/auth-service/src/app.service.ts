@@ -34,7 +34,7 @@ export class AppService {
 
   onUserRegistered(payload: UserRegisteredEvent) {
     this.logger.log(
-      `User registered event receieved: ${payload.userId} (${payload.email})`,
+      `User registered event received: ${payload.userId} (${payload.email})`,
     );
   }
 }

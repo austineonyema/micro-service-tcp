@@ -33,7 +33,7 @@ export class AppService {
 
   onAssetUploaded(payload: AssetUploadedEvent) {
     this.logger.log(
-      `Asset uploaded event receieved:${payload.assetId} by (${payload.ownerId})`,
+      `Asset uploaded event received:${payload.assetId} by (${payload.ownerId})`,
     );
   }
 }

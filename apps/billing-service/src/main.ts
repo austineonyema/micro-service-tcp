@@ -17,6 +17,6 @@ async function bootstrap() {
   );
 
   await app.listen();
-  logger.log(`auth-service listening on tcp://${host}:${port}`);
+  logger.log(`billing-service listening on tcp://${host}:${port}`);
 }
 void bootstrap();

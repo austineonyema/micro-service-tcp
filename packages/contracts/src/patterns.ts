@@ -5,9 +5,9 @@ export const PATTERNS = {
     userRegistered: "auth.user.registered.v1",
   },
   media: {
-    healthPing: "medai.health.ping.v1",
+    healthPing: "media.health.ping.v1",
     assetGet: "media.asset.get.v1",
-    assetuploaded: "media.asset.uploaded.v1",
+    assetUploaded: "media.asset.uploaded.v1",
   },
   billing: {
     healthPing: "billing.health.ping.v1",
