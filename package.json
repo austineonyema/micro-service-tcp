@@ -9,6 +9,7 @@
     "dev:auth": "npm --workspace apps/auth-service run start:dev",
     "dev:billing": "npm --workspace apps/billing-service run start:dev",
     "dev:media": "npm --workspace apps/media-service run start:dev",
-    "build:contracts": "npm --workspace packages/contracts run build"
+    "build:contracts": "npm --workspace packages/contracts run build",
+    "check:lockfiles": "node scripts/check-lockfiles.mjs"
   }
 }
