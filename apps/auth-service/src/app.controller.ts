@@ -1,6 +1,13 @@
 import { Controller } from '@nestjs/common';
 import { AppService } from './app.service';
 import { EventPattern, MessagePattern, Payload } from '@nestjs/microservices';
+import {
+  PATTERNS,
+  ValidateTokenRequest,
+  ValidateTokenResponse,
+  RpcResult,
+  ok,
+} from '@ms/contracts';
 
 @Controller()
 export class AppController {
@@ -12,7 +19,9 @@ export class AppController {
   }
 
   @MessagePattern('auth.token.validate.v1')
-  handleValidateToken(@Payload() payload: { token: string }) {
+  handleValidateToken<ValidateTokenRequest>(
+    @Payload() payload: { token: string },
+  ) {
     return this.appService.validateToken(payload);
   }
 
