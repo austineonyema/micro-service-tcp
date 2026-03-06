@@ -2,7 +2,8 @@ import { Injectable, Logger } from '@nestjs/common';
 
 @Injectable()
 export class AppService {
-  constructor(private readonly logger: Logger) {}
+  // constructor(private readonly logger: Logger) {} // will be added when there's proper logger with provider
+  private readonly logger = new Logger(AppService.name);
 
   ping() {
     return {
