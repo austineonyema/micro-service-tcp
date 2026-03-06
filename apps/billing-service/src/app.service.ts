@@ -1,3 +1,11 @@
+import {
+  BillingHealthResponse,
+  CreateInvoiceRequest,
+  CreateInvoiceResponse,
+  PaymentReceivedEvent,
+  RpcResult,
+  ok,
+} from '@ms/contracts';
 import { Injectable, Logger } from '@nestjs/common';
 
 @Injectable()
@@ -6,7 +14,7 @@ export class AppService {
 
   private readonly logger = new Logger(AppService.name);
 
-  ping() {
+  ping(): BillingHealthResponse {
     return {
       service: 'billing-service',
       status: 'ok',
@@ -15,18 +23,21 @@ export class AppService {
     };
   }
 
-  createInvoice(payload: { userId: string; amount: number }) {
-    return {
+  createInvoice(
+    payload: CreateInvoiceRequest,
+  ): RpcResult<CreateInvoiceResponse> {
+    return ok({
       invoiceId: `inv_${Date.now()}`,
       userId: payload.userId,
-      amoount: payload.amount,
+      amount: payload.amount,
       status: 'created',
-    };
+      currency: payload.currency ?? 'NGN',
+    });
   }
 
-  onPaymentReceived(payload: { invoiceId: string; amount: number }) {
+  onPaymentReceived(payload: PaymentReceivedEvent) {
     this.logger.log(
-      `Payment receieved event: ${payload.invoiceId}, amount=${payload.amount}`,
+      `Payment received event: ${payload.invoiceId}, amount=${payload.amount}`,
     );
   }
 }
