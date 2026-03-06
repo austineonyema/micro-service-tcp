@@ -1,8 +1,29 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 
 @Injectable()
 export class AppService {
-  getHello(): string {
-    return 'Hello World!';
+  constructor(private readonly logger: Logger) {}
+  ping() {
+    return {
+      service: 'billing-service',
+      status: 'ok',
+      transport: 'tcp',
+      timestamp: new Date().toISOString(),
+    };
+  }
+
+  createInvoice(payload: { userId: string; amount: number }) {
+    return {
+      invoiceId: `inv_${Date.now()}`,
+      userId: payload.userId,
+      amoount: payload.amount,
+      status: 'created',
+    };
+  }
+
+  onPaymentReceived(payload: { invoiceId: string; amount: number }) {
+    this.logger.log(
+      `Payment receieved event: ${payload.invoiceId}, amount=${payload.amount}`,
+    );
   }
 }
