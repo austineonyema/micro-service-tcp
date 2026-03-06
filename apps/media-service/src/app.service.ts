@@ -1,3 +1,11 @@
+import {
+  AssetUploadedEvent,
+  GetAssetRequest,
+  GetAssetResponse,
+  MediaHealthResponse,
+  ok,
+  RpcResult,
+} from '@ms/contracts';
 import { Injectable, Logger } from '@nestjs/common';
 
 @Injectable()
@@ -5,7 +13,7 @@ export class AppService {
   // constructor(private readonly logger: Logger) {}
   private readonly logger = new Logger(AppService.name);
 
-  ping() {
+  ping(): MediaHealthResponse {
     return {
       service: 'media-service',
       status: 'ok',
@@ -14,15 +22,16 @@ export class AppService {
     };
   }
 
-  getAsset(payload: { assetId: string }) {
-    return {
+  getAsset(payload: GetAssetRequest): RpcResult<GetAssetResponse> {
+    return ok({
+      ownerId: 'user-defaultId', //used ;for now, will implment id from auth
       assetId: payload.assetId,
       url: `https://cdn.example.com/assets/${payload.assetId}`,
       status: 'available',
-    };
+    });
   }
 
-  onAssetUploaded(payload: { assetId: string; ownerId: string }) {
+  onAssetUploaded(payload: AssetUploadedEvent) {
     this.logger.log(
       `Asset uploaded event receieved:${payload.assetId} by (${payload.ownerId})`,
     );
