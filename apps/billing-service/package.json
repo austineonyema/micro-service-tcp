@@ -21,6 +21,7 @@
   },
   "dependencies": {
     "@ms/contracts": "0.0.1",
+    "@ms/shared": "0.0.1",
     "@nestjs/common": "^11.0.1",
     "@nestjs/config": "^4.0.2",
     "@nestjs/core": "^11.0.1",

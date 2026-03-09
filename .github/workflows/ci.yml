@@ -30,6 +30,9 @@ jobs:
       - name: Build shared contracts
         run: npm run build:contracts
 
+      - name: Build shared bootstrap helpers
+        run: npm --workspace packages/shared run build
+
       - name: Build auth-service
         run: npm --workspace apps/auth-service run build
 
