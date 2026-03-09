@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Enforce lockfile policy
+        run: npm run check:lockfiles
+
+      - name: Build shared contracts
+        run: npm run build:contracts
+
+      - name: Build auth-service
+        run: npm --workspace apps/auth-service run build
+
+      - name: Build billing-service
+        run: npm --workspace apps/billing-service run build
+
+      - name: Build media-service
+        run: npm --workspace apps/media-service run build
+
+      - name: Lint auth-service
+        working-directory: apps/auth-service
+        run: npx eslint "src/**/*.ts" "test/**/*.ts"
+
+      - name: Lint billing-service
+        working-directory: apps/billing-service
+        run: npx eslint "src/**/*.ts" "test/**/*.ts"
+
+      - name: Lint media-service
+        working-directory: apps/media-service
+        run: npx eslint "src/**/*.ts" "test/**/*.ts"
+
+      - name: Run auth-service unit tests
+        run: npm --workspace apps/auth-service test -- --runInBand
+
+      - name: Run billing-service unit tests
+        run: npm --workspace apps/billing-service test -- --runInBand
+
+      - name: Run media-service unit tests
+        run: npm --workspace apps/media-service test -- --runInBand
+
+      - name: Run auth-service e2e tests
+        run: npm --workspace apps/auth-service run test:e2e -- --runInBand
+
+      - name: Run billing-service e2e tests
+        run: npm --workspace apps/billing-service run test:e2e -- --runInBand
+
+      - name: Run media-service e2e tests
+        run: npm --workspace apps/media-service run test:e2e -- --runInBand
